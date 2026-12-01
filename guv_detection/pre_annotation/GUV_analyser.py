@@ -144,7 +144,7 @@ def main_analysis(data_liposomes, conversion_factor, json_file, parent_save_fold
     with open(csv_path, mode='w', newline='') as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow(["GUV_ID", "Diameter_um"])
-        for i, d in enumerate(dimensions, start=1):
+        for i, d in enumerate(total_liposomes, start=1):
             writer.writerow([i, f"{d:.4f}"])
 
 if __name__ == "__main__":
