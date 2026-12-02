@@ -45,8 +45,9 @@ def annotations_analysis(annotations):
     dimensions, types, original_resolution= [], [], []
     for annotation in annotations:
         # print(annotation)
-        # wh = [annotation['original_width'], annotation['original_height']]
-        wh = [1024, 542]
+        wh = [annotation['original_width'], annotation['original_height']]
+        # wh = [1024, 542]
+        # print(wh)
         bbox = annotation['value']
         x, y, width, height = bbox['x'], bbox['y'], bbox['width'], bbox['height']
         # print(f"x = {x}, y = {y}, width = {width}, height = {height}")
@@ -96,9 +97,11 @@ def main_analysis(data_liposomes, conversion_factor, json_file, parent_save_fold
     data_liposomes : dict
         dictionary with the image name as key and a list with the dimensions and the type of annotation
     """
-    name_folder = json_file.split("\\")[-1].split('.')[0]
+    # name_folder = json_file.split("\\")[-1].split('.')[0]
+    name_folder = os.path.splitext(os.path.basename(json_file))[0]
     save_folder = os.path.join(parent_save_folder, name_folder, 'analysis')
-    os.makedirs(save_folder)
+    # os.makedirs(save_folder)
+    os.makedirs(save_folder, exist_ok=True)
 
     total_liposomes = []
     with open(os.path.join(save_folder, f'{name_folder}.txt'), "w") as file:
